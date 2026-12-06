@@ -1,0 +1,17 @@
+{
+  "name": "pixel-art-local",
+  "owner": {
+    "name": "jusiai-games"
+  },
+  "metadata": {
+    "description": "Game pixel art production plugins."
+  },
+  "plugins": [
+    {
+      "name": "pixel-art-production",
+      "source": "./plugins/pixel-art-production",
+      "description": "Create characters, tiles, backgrounds, cards, UI and spell effects using game-specific art direction and shared PNG tools.",
+      "category": "design"
+    }
+  ]
+}

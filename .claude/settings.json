@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "pixel-art-local": {
+      "source": {
+        "source": "github",
+        "repo": "jusiai-games/pixel-art-production"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pixel-art-production@pixel-art-local": true
+  }
+}

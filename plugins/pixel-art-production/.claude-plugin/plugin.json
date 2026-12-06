@@ -1,0 +1,11 @@
+{
+  "name": "pixel-art-production",
+  "version": "0.1.3",
+  "description": "Game pixel art production workflows and PNG tools.",
+  "author": {
+    "name": "jusiai-games"
+  },
+  "repository": "https://github.com/jusiai-games/pixel-art-production",
+  "license": "Apache-2.0",
+  "keywords": ["pixel-art", "game-art", "sprites"]
+}
