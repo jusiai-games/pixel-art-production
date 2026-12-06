@@ -93,7 +93,7 @@ def load_png(path):
             return png.convert("RGBA")
 
 
-def check(image, label, kind=None, colors=None, size=None, *, soft_alpha=False):
+def check(image, label, kind=None, colors=None, size=None, *, soft_alpha=False, alpha_mode=None):
     if size and image.size != size:
         raise ValueError(f"{label}: expected {size}, got {image.size}")
     alpha = image.getchannel("A")
@@ -102,6 +102,10 @@ def check(image, label, kind=None, colors=None, size=None, *, soft_alpha=False):
         raise ValueError(f"{label}: alpha must be 0 or 255")
     if not any(histogram[1:]):
         raise ValueError(f"{label}: no visible pixels")
+    if alpha_mode == "opaque" and histogram[255] != image.width * image.height:
+        raise ValueError(f"{label}: expected fully opaque pixels")
+    if alpha_mode == "transparent" and histogram[255] == image.width * image.height:
+        raise ValueError(f"{label}: expected actual transparent pixels")
     if kind == "character" and not histogram[0]:
         raise ValueError(f"{label}: character needs transparent background")
     if colors is not None:
@@ -350,7 +354,7 @@ def validate(args):
             if size and size != (cell, cell):
                 raise ValueError(f"{path}: character frame requires {cell}x{cell}")
             size = (cell, cell)
-        box = check(image, path, args.kind, colors, size)
+        box = check(image, path, args.kind, colors, size, soft_alpha=args.soft_alpha, alpha_mode=args.alpha)
         print(f"{path}: {image.width}x{image.height}, content box={box}")
 
 
@@ -706,6 +710,8 @@ def main():
     cmd.add_argument("--kind", choices=PROFILES)
     cmd.add_argument("--palette", type=Path)
     cmd.add_argument("--size", type=positive, nargs=2)
+    cmd.add_argument("--alpha", choices=("opaque", "transparent"), help="Require the declared layer opacity.")
+    cmd.add_argument("--soft-alpha", action="store_true", help="Allow translucent artwork.")
     cmd.set_defaults(run=validate)
 
     cmd = commands.add_parser("inspect-grid", help="Mark nonuniform cells in an enlarged source PNG.")
